@@ -266,28 +266,11 @@
           </div>
           <div class="proj-card-body">
             <h3>Store Sales Forecasting &mdash; Time Series</h3>
-            <p>End-to-end store sales forecasting using time series analysis: EDA, decomposition, seasonal adjustment, SARIMA and gradient boosting.</p>
-            <div class="proj-tags"><span>SARIMA</span><span>XGBoost</span><span>Time Series</span><span>Pandas</span></div>
+            <p>Forecasts daily sales for 10 stores and 10 product families on a synthetic dataset, using seasonal decomposition, stationarity tests, lag features, Holt-Winters smoothing and gradient boosting.</p>
+            <div class="proj-tags"><span>Time Series</span><span>Gradient Boosting</span><span>Holt-Winters</span><span>Scikit-learn</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/C-Store-Sales-Forecasting-Time-Series" target="_blank" class="proj-link">
-              <i class="fab fa-github"></i> GitHub
-            </a>
-          </div>
-        </article>
-
-        <article class="proj-card reveal" data-cat="ds">
-          <div class="proj-card-top ds">
-            <i class="fas fa-search-dollar proj-icon"></i>
-            <span class="proj-badge ds">Data Science</span>
-          </div>
-          <div class="proj-card-body">
-            <h3>Credit Card Fraud Detection</h3>
-            <p>Anomaly-based and supervised fraud detection pipeline. Tackles extreme class imbalance with SMOTE and ensemble methods.</p>
-            <div class="proj-tags"><span>Scikit-learn</span><span>SMOTE</span><span>Random Forest</span><span>Anomaly Detection</span></div>
-          </div>
-          <div class="proj-card-footer">
-            <a href="https://github.com/Nobby-sibanda/Fraud_Detection-Credit--C" target="_blank" class="proj-link">
               <i class="fab fa-github"></i> GitHub
             </a>
           </div>
@@ -299,9 +282,9 @@
             <span class="proj-badge ds">Data Science</span>
           </div>
           <div class="proj-card-body">
-            <h3>Anomaly Detection &mdash; GMM vs Isolation Forest</h3>
-            <p>Comparative study of Gaussian Mixture Model and Isolation Forest for unsupervised anomaly detection across synthetic and real-world datasets.</p>
-            <div class="proj-tags"><span>GMM</span><span>Isolation Forest</span><span>Unsupervised ML</span><span>Python</span></div>
+            <h3>Anomaly Detection &mdash; GMM, Isolation Forest &amp; LOF</h3>
+            <p>Finds unusual financial transactions without fraud labels, comparing a Gaussian Mixture Model, Isolation Forest and Local Outlier Factor. The Isolation Forest is also tested on real, labelled credit card fraud data.</p>
+            <div class="proj-tags"><span>GMM</span><span>Isolation Forest</span><span>LOF</span><span>Unsupervised ML</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Anomaly_detection.-" target="_blank" class="proj-link">
@@ -317,8 +300,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Vehicle Detection &amp; Counting</h3>
-            <p>Computer vision pipeline for real-time vehicle detection and counting using YOLO-based deep learning on traffic video feeds.</p>
-            <div class="proj-tags"><span>YOLO</span><span>OpenCV</span><span>Deep Learning</span><span>Python</span></div>
+            <p>Flask web app that detects and counts cars and buses in uploaded images using OpenCV Haar cascade classifiers.</p>
+            <div class="proj-tags"><span>OpenCV</span><span>Haar Cascades</span><span>Flask</span><span>Python</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Detecting_and_counting_vehicles" target="_blank" class="proj-link">
@@ -334,8 +317,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Udemy Course Recommendation System</h3>
-            <p>Content-based and collaborative filtering recommendation engine using NLP embeddings and user-interaction matrix factorisation.</p>
-            <div class="proj-tags"><span>NLP</span><span>Collaborative Filtering</span><span>Scikit-learn</span><span>Python</span></div>
+            <p>Content-based recommender that suggests similar courses from a catalogue of 3,969, using TF-IDF and cosine similarity on course titles. Includes a Flask app, analytics dashboard and offline chatbot.</p>
+            <div class="proj-tags"><span>TF-IDF</span><span>Cosine Similarity</span><span>Flask</span><span>Docker</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Udemy-Course_recommendation_system" target="_blank" class="proj-link">
@@ -351,8 +334,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Bird Species Classification</h3>
-            <p>Multi-class image classification using CNNs with transfer learning on a large annotated bird species dataset.</p>
-            <div class="proj-tags"><span>CNN</span><span>Transfer Learning</span><span>PyTorch</span><span>Computer Vision</span></div>
+            <p>Image classifier for six bird species, using a convolutional neural network built from scratch in Keras and served through a Flask web app.</p>
+            <div class="proj-tags"><span>CNN</span><span>Keras</span><span>Computer Vision</span><span>Flask</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/bird_species" target="_blank" class="proj-link">
@@ -368,8 +351,8 @@
           </div>
           <div class="proj-card-body">
             <h3>WhatsApp Chat Analyser</h3>
-            <p>NLP-powered analysis of WhatsApp exports: sentiment trends, activity heatmaps, emoji frequency, and message-volume patterns.</p>
-            <div class="proj-tags"><span>NLP</span><span>NLTK</span><span>Plotly</span><span>Text Mining</span></div>
+            <p>Streamlit app that analyses exported WhatsApp chats: message and word counts, most active users, word clouds, emoji use, and activity by day and month.</p>
+            <div class="proj-tags"><span>Streamlit</span><span>Pandas</span><span>Matplotlib</span><span>Text Analysis</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/whatsapp_text_analyzer" target="_blank" class="proj-link">
@@ -385,8 +368,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Insurance Charges Pricing Models</h3>
-            <p>Regression and tree-based models for health insurance charge prediction with feature engineering and SHAP interpretability.</p>
-            <div class="proj-tags"><span>Regression</span><span>SHAP</span><span>Scikit-learn</span><span>Actuarial</span></div>
+            <p>Predicts individual medical insurance charges with linear, regularised and tree-based regression, using feature engineering and feature importances to show what drives cost.</p>
+            <div class="proj-tags"><span>Regression</span><span>Gradient Boosting</span><span>Scikit-learn</span><span>Feature Engineering</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/B-Insurance_Charges-Pricing-models" target="_blank" class="proj-link">
@@ -403,8 +386,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Eigenportfolio Construction via RMT</h3>
-            <p>Applies Random Matrix Theory to clean correlation matrices of equity returns, constructing eigenportfolios that isolate systematic and idiosyncratic risk factors.</p>
-            <div class="proj-tags"><span>RMT</span><span>PCA</span><span>Portfolio Theory</span><span>NumPy</span></div>
+            <p>Applies Random Matrix Theory to simulated stock returns, using the Marchenko-Pastur distribution to filter noise from the correlation matrix, then builds eigenportfolios and studies their turnover and trading costs.</p>
+            <div class="proj-tags"><span>RMT</span><span>Marchenko-Pastur</span><span>Portfolio Theory</span><span>NumPy</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Eigenportfolio_RMT" target="_blank" class="proj-link">
@@ -420,8 +403,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Factor Exposure Decomposition</h3>
-            <p>Decomposes portfolio returns into systematic factor exposures (market, size, value, momentum) and alpha.</p>
-            <div class="proj-tags"><span>Factor Models</span><span>Regression</span><span>Risk Attribution</span><span>Python</span></div>
+            <p>Shows what really drives a 16-asset ETF portfolio over 2010&ndash;2024, using PCA, macro and Fama-French five-factor regressions, risk decomposition, HMM regimes and stress tests.</p>
+            <div class="proj-tags"><span>Factor Models</span><span>PCA</span><span>Risk Decomposition</span><span>Stress Testing</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Factor_exposure_decomposition" target="_blank" class="proj-link">
@@ -437,8 +420,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Monte Carlo Simulation</h3>
-            <p>Monte Carlo framework for option pricing (European &amp; Asian), VaR estimation, and portfolio simulation under correlated GBM with variance-reduction.</p>
-            <div class="proj-tags"><span>Monte Carlo</span><span>Options Pricing</span><span>VaR</span><span>NumPy</span></div>
+            <p>Interactive pricer for European calls and puts that simulates Geometric Brownian Motion paths with antithetic variates, and compares the result with the Black-Scholes price and Greeks.</p>
+            <div class="proj-tags"><span>Monte Carlo</span><span>Options Pricing</span><span>Black-Scholes</span><span>NumPy</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Monte_Carlo_simulation" target="_blank" class="proj-link">
@@ -454,8 +437,8 @@
           </div>
           <div class="proj-card-body">
             <h3>News Sentiment Trading System</h3>
-            <p>Scrapes financial news, computes transformer-based sentiment scores, and generates long/short equity signals with backtesting.</p>
-            <div class="proj-tags"><span>NLP</span><span>Transformers</span><span>Backtesting</span><span>Alpha Research</span></div>
+            <p>Scores financial news and earnings-call text with VADER and a TF-IDF classifier, then turns the scores into long, flat or short signals. The method is demonstrated in a backtest on simulated headlines.</p>
+            <div class="proj-tags"><span>NLP</span><span>VADER</span><span>Scikit-learn</span><span>Backtesting</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/News_Sentiment_trading--system" target="_blank" class="proj-link">
@@ -471,8 +454,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Stock Price Regime Detector</h3>
-            <p>Hidden Markov Model and change-point detection to identify bull, bear, and sideways regimes with regime-conditional strategy allocation.</p>
-            <div class="proj-tags"><span>HMM</span><span>Regime Detection</span><span>Change-Point</span><span>Python</span></div>
+            <p>Uses Gaussian Hidden Markov Models and KMeans to detect trending, mean-reverting and volatile markets, then adapts trading signals and position size to each regime.</p>
+            <div class="proj-tags"><span>HMM</span><span>KMeans</span><span>Regime Detection</span><span>Flask</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Stock__Price_Regime_Detector" target="_blank" class="proj-link">
@@ -488,8 +471,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Volatility-Scaled MA Crossover</h3>
-            <p>Moving-average crossover strategy with dynamic position sizing scaled by realised volatility, backtested across equity and FX instruments.</p>
-            <div class="proj-tags"><span>Algo Trading</span><span>Volatility Scaling</span><span>Backtesting</span><span>Python</span></div>
+            <p>Compares fixed and volatility-targeted position sizing for a 50/200-day moving-average crossover, backtested on SPY and across US, developed and emerging-market equity ETFs.</p>
+            <div class="proj-tags"><span>Trend Following</span><span>Volatility Targeting</span><span>Backtesting</span><span>Python</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Volatility-Scaled-Moving-Average-Crossover" target="_blank" class="proj-link">
@@ -505,8 +488,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Volatility-Scaled Momentum Rule</h3>
-            <p>Time-series momentum strategy inversely scaled by recent volatility, implemented with walk-forward optimisation and performance attribution.</p>
-            <div class="proj-tags"><span>Momentum</span><span>Volatility Scaling</span><span>Walk-Forward</span><span>Python</span></div>
+            <p>Time-series momentum with volatility-scaled position sizing, tested on SPY and across four equity ETFs, with drawdown, regime and crisis analysis.</p>
+            <div class="proj-tags"><span>Momentum</span><span>Volatility Targeting</span><span>Drawdown Analysis</span><span>Python</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/Volatility_Scaled_Basic_Momentum-rule" target="_blank" class="proj-link">
@@ -522,8 +505,8 @@
           </div>
           <div class="proj-card-body">
             <h3>Goldman Sachs Quant Research Notes</h3>
-            <p>Curated collection of Goldman Sachs Quantitative Strategies Research Notes — foundational reading in stat arb, factor modelling, and quant portfolio construction.</p>
-            <div class="proj-tags"><span>Research</span><span>Stat Arb</span><span>Factor Models</span><span>Literature</span></div>
+            <p>Study guide and interview practice built on a public collection of Goldman Sachs Quantitative Strategies Research Notes, covering volatility and derivatives pricing.</p>
+            <div class="proj-tags"><span>Research</span><span>Derivatives</span><span>Volatility</span><span>Literature</span></div>
           </div>
           <div class="proj-card-footer">
             <a href="https://github.com/Nobby-sibanda/gs-quantitative-strategies-research-notes" target="_blank" class="proj-link">

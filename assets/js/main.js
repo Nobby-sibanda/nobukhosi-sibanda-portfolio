@@ -83,159 +83,14 @@ function toggleCert(trigger) {
 }
 
 
-/* ── 6. Hero canvas — 3D Neural Network (DS side) ──── */
-(function initNeuralNetCanvas() {
-  const canvas = document.getElementById('canvasDS');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W, H, animId;
-  let theta = 0;
-  let t     = 0;
-
-  // Palette (DS = steel blue family)
-  const COL_NODE  = '#9BBFD4';
-  const COL_EDGE  = '#5D768B';
-  const COL_PULSE = '#E3C9A4';
-
-  // Network layers: each layer is list of 3D [x, y, z] positions
-  // Layers along Z axis, nodes spread in X-Y plane
-  const layerZ = [-1.1, -0.35, 0.4, 1.15];
-  const layerCounts = [5, 8, 7, 4];
-
-  function makeNodes() {
-    const nodes = [];
-    layerCounts.forEach((count, li) => {
-      const layer = [];
-      for (let i = 0; i < count; i++) {
-        const spread = 0.7;
-        const yCentered = ((i / (count - 1)) - 0.5) * spread * 2;
-        const xOffset   = (Math.random() - 0.5) * 0.12;
-        layer.push([xOffset, yCentered, layerZ[li]]);
-      }
-      nodes.push(layer);
-    });
-    return nodes;
-  }
-
-  const nodes = makeNodes();
-
-  // Build edges (connect every pair across adjacent layers)
-  const edges = [];
-  for (let li = 0; li < nodes.length - 1; li++) {
-    nodes[li].forEach((nA, ai) => {
-      nodes[li + 1].forEach((nB, bi) => {
-        edges.push({
-          from: [li, ai],
-          to:   [li + 1, bi],
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.3 + Math.random() * 0.4,
-        });
-      });
-    });
-  }
-
-  function resize() {
-    W = canvas.width  = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
-
-  function project(x, y, z) {
-    // Rotate around Y axis
-    const cosT = Math.cos(theta), sinT = Math.sin(theta);
-    const xr = x * cosT - z * sinT;
-    const zr = x * sinT + z * cosT;
-    // Slight downward tilt
-    const tilt = 0.2;
-    const yr = y * Math.cos(tilt) - zr * Math.sin(tilt);
-    const zr2 = y * Math.sin(tilt) + zr * Math.cos(tilt);
-    // Perspective
-    const fov = 3.5;
-    const s = fov / (fov + zr2 + 2.2);
-    return {
-      // Sized and centred so the network stays inside the canvas at every angle
-      sx: W * 0.5 + xr * s * Math.min(W * 0.85, H) * 0.72,
-      sy: H * 0.5 - (yr * s - 0.10) * Math.min(W * 0.85, H) * 0.72,
-      depth: zr2,
-      scale: s,
-    };
-  }
-
-  function draw() {
-    resize();
-    ctx.clearRect(0, 0, W, H);
-    theta += 0.004;
-    t     += 0.016;
-    const dot = Math.min(1, Math.max(0.45, H / 420));   // smaller dots in a smaller space
-
-    // ── Draw edges ──
-    edges.forEach(e => {
-      const pA = project(...nodes[e.from[0]][e.from[1]]);
-      const pB = project(...nodes[e.to[0]][e.to[1]]);
-
-      // Edge line
-      ctx.beginPath();
-      ctx.moveTo(pA.sx, pA.sy);
-      ctx.lineTo(pB.sx, pB.sy);
-      const avgScale = (pA.scale + pB.scale) * 0.5;
-      ctx.strokeStyle = COL_EDGE;
-      ctx.globalAlpha = avgScale * 0.25;
-      ctx.lineWidth   = 0.6;
-      ctx.stroke();
-
-      // Animated pulse dot traveling along edge
-      const progress = ((Math.sin(t * e.speed + e.phase) + 1) * 0.5);
-      const px = pA.sx + (pB.sx - pA.sx) * progress;
-      const py = pA.sy + (pB.sy - pA.sy) * progress;
-      const ps = pA.scale + (pB.scale - pA.scale) * progress;
-
-      ctx.beginPath();
-      ctx.arc(px, py, ps * 3 * dot, 0, Math.PI * 2);
-      ctx.fillStyle = COL_PULSE;
-      ctx.globalAlpha = ps * 0.65;
-      ctx.fill();
-    });
-
-    // ── Draw nodes ──
-    nodes.forEach((layer, li) => {
-      layer.forEach(n => {
-        const p = project(...n);
-        const r = p.scale * 7 * dot;
-
-        // Glow
-        const grad = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, r * 2.8);
-        grad.addColorStop(0,   'rgba(155,191,212,0.5)');
-        grad.addColorStop(1,   'rgba(155,191,212,0)');
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, r * 2.8, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Core
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
-        ctx.fillStyle = li === nodes.length - 1 ? COL_PULSE : COL_NODE;
-        ctx.globalAlpha = 0.85 * p.scale;
-        ctx.fill();
-      });
-    });
-
-    ctx.globalAlpha = 1;
-    animId = requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', () => { cancelAnimationFrame(animId); draw(); });
-  draw();
-})();
-
-
-/* ── 7. Hero canvas — 3D Volatility Surface (QA side) ─ */
+/* ── 6. Opening animation: 3D volatility surface ────── */
 (function initVolSurfaceCanvas() {
   const canvas = document.getElementById('canvasQA');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let W, H, animId;
   let theta = 0.6;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const NX = 22, NY = 16;
 
@@ -267,8 +122,12 @@ function toggleCert(trigger) {
   }
 
   function resize() {
-    W = canvas.width  = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);   // stay sharp on high-resolution screens
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function project(gx, gy, gz) {
@@ -294,11 +153,11 @@ function toggleCert(trigger) {
 
   // Interpolate between two hex colours
   function lerpColor(t) {
-    // Low vol → cool (#5D768B), High vol → warm (#C8B39B → #E3C9A4)
+    // Low volatility is light blue, high volatility is the accent blue
     t = Math.min(1, Math.max(0, t));
-    const r = Math.round(93  + t * (227 - 93));
-    const g = Math.round(118 + t * (201 - 118));
-    const b = Math.round(139 + t * (164 - 139));
+    const r = Math.round(150 + t * (23  - 150));
+    const g = Math.round(184 + t * (76  - 184));
+    const b = Math.round(228 + t * (153 - 228));
     return { r, g, b };
   }
 
@@ -341,8 +200,8 @@ function toggleCert(trigger) {
       ctx.lineTo(q.p01.sx, q.p01.sy);
       ctx.closePath();
 
-      ctx.fillStyle   = `rgba(${c.r},${c.g},${c.b},0.18)`;
-      ctx.strokeStyle = `rgba(${c.r},${c.g},${c.b},0.55)`;
+      ctx.fillStyle   = `rgba(${c.r},${c.g},${c.b},0.16)`;
+      ctx.strokeStyle = `rgba(${c.r},${c.g},${c.b},0.8)`;
       ctx.lineWidth   = 0.7;
       ctx.fill();
       ctx.stroke();
@@ -359,7 +218,7 @@ function toggleCert(trigger) {
       ctx.fill();
     }
 
-    animId = requestAnimationFrame(draw);
+    if (!still) animId = requestAnimationFrame(draw);
   }
 
   window.addEventListener('resize', () => { cancelAnimationFrame(animId); draw(); });
@@ -367,23 +226,7 @@ function toggleCert(trigger) {
 })();
 
 
-/* ── 8. Hero split: scroll to projects on click ─────── */
-(function initHeroSplit() {
-  document.querySelectorAll('.split-btn').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      const filter = btn.getAttribute('data-filter');
-      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        const tab = document.querySelector(`.proj-tab[data-tab="${filter}"]`);
-        if (tab) tab.click();
-      }, 700);
-    });
-  });
-})();
-
-
-/* ── 9. Project tab filtering ───────────────────────── */
+/* ── 7. Project tab filtering ───────────────────────── */
 (function initProjFilter() {
   const tabs  = document.querySelectorAll('.proj-tab');
   const cards = document.querySelectorAll('.proj-card');
@@ -398,7 +241,7 @@ function toggleCert(trigger) {
 })();
 
 
-/* ── 10. Contact form (mailto fallback) ─────────────── */
+/* ── 8. Contact form (mailto fallback) ─────────────── */
 (function initContactForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
@@ -417,7 +260,7 @@ function toggleCert(trigger) {
 })();
 
 
-/* ── 11. Smooth-scroll for anchor links ─────────────── */
+/* ── 9. Smooth-scroll for anchor links ─────────────── */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     const target = document.querySelector(a.getAttribute('href'));
@@ -427,19 +270,3 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     }
   });
 });
-
-
-/* ── 12. Hero fade-in ───────────────────────────────── */
-(function initHeroFade() {
-  ['.hero-ds .split-heading', '.hero-qa .split-heading'].forEach((sel, i) => {
-    const el = document.querySelector(sel);
-    if (!el) return;
-    el.style.opacity = 0;
-    el.style.transform = 'translateY(18px)';
-    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-    setTimeout(() => {
-      el.style.opacity   = 1;
-      el.style.transform = 'translateY(0)';
-    }, 300 + i * 200);
-  });
-})();

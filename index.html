@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -17,12 +17,13 @@
   <!-- ═══════════════════════════ NAVIGATION ═══════════════════════════ -->
   <nav id="navbar">
     <div class="nav-inner">
-      <a href="#home" class="nav-logo">NS<span class="dot">.</span></a>
+      <a href="#home" class="nav-logo">Nobukhosi Sibanda</a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#home"         class="nav-link">Home</a></li>
+        <li><a href="#featured"     class="nav-link">Featured</a></li>
         <li><a href="#about"        class="nav-link">About</a></li>
         <li><a href="#projects"     class="nav-link">Projects</a></li>
         <li><a href="#courses"      class="nav-link">Courses</a></li>
@@ -39,61 +40,74 @@
 
   <!-- ═══════════════════════════ HERO / HOME ══════════════════════════ -->
   <section id="home" class="hero">
-
-    <!-- Left split — Data Scientist -->
-    <div class="hero-split hero-ds" id="splitDS">
-      <div class="split-bg">
-        <canvas id="canvasDS"></canvas>
-      </div>
-      <div class="split-content">
-        <span class="split-tag">Data Scientist</span>
-        <h1 class="split-heading">
-          Turning raw data<br/>into <em>insight</em>
-        </h1>
-        <p class="split-sub">
-          Machine learning &middot; Deep learning &middot; NLP &middot; Time-series &middot; Visualisation
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-role">Quantitative Analyst &amp; Data Scientist</p>
+        <h1>Nobukhosi Sibanda</h1>
+        <p class="hero-intro">
+          I use statistics, machine learning and finance to study markets, measure risk and
+          detect fraud. I hold a Master&rsquo;s in Data Science and a Bachelor&rsquo;s in Finance.
         </p>
-        <a href="#projects" class="split-btn" data-filter="ds">
-          View DS Projects <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-      <div class="split-label">DATA SCIENCE</div>
-    </div>
-
-    <!-- Divider -->
-    <div class="hero-divider">
-      <div class="divider-line"></div>
-      <div class="divider-avatar">
-        <div class="avatar-ring">
-          <div class="avatar-initials">NS</div>
+        <div class="hero-actions">
+          <a href="#featured" class="btn">See my work</a>
+          <a href="#contact" class="btn-outline">Contact me</a>
         </div>
       </div>
-      <div class="divider-line"></div>
-    </div>
-
-    <!-- Right split — Quant -->
-    <div class="hero-split hero-qa" id="splitQA">
-      <div class="split-bg">
-        <canvas id="canvasQA"></canvas>
+      <div class="hero-figure">
+        <canvas id="canvasQA" role="img" aria-label="A slowly turning 3D surface of option volatility"></canvas>
       </div>
-      <div class="split-content">
-        <span class="split-tag">Quantitative Analyst</span>
-        <h1 class="split-heading">
-          Quantifying<br/><em>markets</em> &amp; risk
-        </h1>
-        <p class="split-sub">
-          Portfolio theory &middot; Derivatives &middot; Factor models &middot; Algo trading &middot; Monte Carlo
-        </p>
-        <a href="#projects" class="split-btn" data-filter="qa">
-          View QA Projects <i class="fas fa-arrow-right"></i>
-        </a>
-      </div>
-      <div class="split-label">QUANTITATIVE ANALYSIS</div>
     </div>
+  </section>
 
-    <div class="scroll-cue">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
+  <!-- ═══════════════════════════ FEATURED ═════════════════════════════ -->
+  <section id="featured" class="section featured-section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-label">Best work</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-desc">Two projects tested on real data, with what I found.</p>
+      </div>
+
+      <div class="feat-grid">
+        <article class="feat-card reveal">
+          <a class="feat-img" href="assets/images/factor-exposure.png" target="_blank" rel="noopener" title="Open the full picture">
+            <img src="assets/images/factor-exposure.png" alt="Bar chart: the first principal component carries 81.9% of portfolio risk, the second 14.1%, and the rest under 5% together" width="1600" height="900" loading="lazy" />
+          </a>
+          <div class="feat-body">
+            <h3>Factor Exposure Decomposition</h3>
+            <p>Asks whether a portfolio of 16 different ETFs is really diversified, using PCA, factor regressions, market regimes and stress tests on market data from 2010 to 2024.</p>
+            <div class="feat-result">
+              <strong>82%</strong>
+              <span>of the portfolio&rsquo;s risk comes from a single common factor</span>
+            </div>
+            <p class="feat-note">Equal-weight portfolio. Sixteen holdings behave like far fewer independent bets.</p>
+            <div class="proj-tags"><span>PCA</span><span>Fama-French</span><span>HMM</span><span>Stress Testing</span></div>
+          </div>
+          <div class="proj-card-footer">
+            <a href="https://github.com/Nobby-sibanda/Factor_exposure_decomposition" target="_blank" rel="noopener" class="proj-link"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </article>
+
+        <article class="feat-card reveal">
+          <a class="feat-img" href="assets/images/anomaly-detection.png" target="_blank" rel="noopener" title="Open the full picture">
+            <img src="assets/images/anomaly-detection.png" alt="ROC curve for the Isolation Forest on real card fraud, with an area under the curve of 0.95, far above random guessing" width="1600" height="900" loading="lazy" />
+          </a>
+          <div class="feat-body">
+            <h3>Anomaly Detection on Real Card Fraud</h3>
+            <p>Finds fraud without being shown any examples of it. The method was built on sample transactions, then checked on a public set of 284,807 real card payments containing 492 frauds.</p>
+            <div class="feat-result">
+              <strong>0.95</strong>
+              <span>ROC-AUC on real fraud, using no fraud labels in training</span>
+            </div>
+            <p class="feat-note">At the chosen cut-off it caught 31% of the fraud, with 132 false alarms among 85,295 normal payments.</p>
+            <div class="proj-tags"><span>Isolation Forest</span><span>GMM</span><span>LOF</span><span>Scikit-learn</span></div>
+          </div>
+          <div class="proj-card-footer">
+            <a href="https://github.com/Nobby-sibanda/Anomaly_detection.-" target="_blank" rel="noopener" class="proj-link"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -102,8 +116,8 @@
     <div class="container">
 
       <div class="section-header reveal">
-        <span class="section-label">About Me</span>
-        <h2 class="section-title">Bridging Finance,<br/>Data &amp; Mathematics</h2>
+        <span class="section-label">About me</span>
+        <h2 class="section-title">Bridging Finance, <br/>Data &amp; Mathematics</h2>
       </div>
 
       <div class="about-grid">
@@ -222,7 +236,7 @@
 
       <div class="section-header reveal">
         <span class="section-label">Work</span>
-        <h2 class="section-title">Projects</h2>
+        <h2 class="section-title">All Projects</h2>
         <p class="section-desc">
           A selection of projects across Data Science and Quantitative Finance —
           each linked to its GitHub repository.
@@ -610,7 +624,7 @@
       <div class="section-header reveal">
         <span class="section-label">Credentials</span>
         <h2 class="section-title">Completed Certificates</h2>
-        <p class="section-desc">Click any certificate title to view the full document.</p>
+        <p class="section-desc">Select View Certificate to see the document.</p>
       </div>
 
       <div class="doc-certs-grid">
@@ -747,7 +761,7 @@
     <div class="container">
 
       <div class="section-header reveal">
-        <span class="section-label">Get in Touch</span>
+        <span class="section-label">Get in touch</span>
         <h2 class="section-title">Let's Connect</h2>
         <p class="section-desc">Open to opportunities in quantitative research, data science, and financial modelling.</p>
       </div>
@@ -803,7 +817,7 @@
   <!-- ═══════════════════════════ FOOTER ═══════════════════════════════ -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-logo">NS<span class="dot">.</span></div>
+      <div class="footer-logo">Nobukhosi Sibanda</div>
       <p class="footer-tagline">Quantitative Analyst &middot; Data Scientist &middot; Finance</p>
       <div class="footer-socials">
         <a href="https://github.com/Nobby-sibanda" target="_blank"><i class="fab fa-github"></i></a>

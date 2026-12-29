@@ -152,8 +152,9 @@ function toggleCert(trigger) {
     const fov = 3.5;
     const s = fov / (fov + zr2 + 2.2);
     return {
-      sx: W * 0.5 + xr * s * Math.min(W, H) * 0.45,
-      sy: H * 0.5 - yr * s * Math.min(W, H) * 0.42,
+      // Sized and centred so the network stays inside the canvas at every angle
+      sx: W * 0.5 + xr * s * Math.min(W * 0.85, H) * 0.72,
+      sy: H * 0.5 - (yr * s - 0.10) * Math.min(W * 0.85, H) * 0.72,
       depth: zr2,
       scale: s,
     };
@@ -164,6 +165,7 @@ function toggleCert(trigger) {
     ctx.clearRect(0, 0, W, H);
     theta += 0.004;
     t     += 0.016;
+    const dot = Math.min(1, Math.max(0.45, H / 420));   // smaller dots in a smaller space
 
     // ── Draw edges ──
     edges.forEach(e => {
@@ -187,7 +189,7 @@ function toggleCert(trigger) {
       const ps = pA.scale + (pB.scale - pA.scale) * progress;
 
       ctx.beginPath();
-      ctx.arc(px, py, ps * 3, 0, Math.PI * 2);
+      ctx.arc(px, py, ps * 3 * dot, 0, Math.PI * 2);
       ctx.fillStyle = COL_PULSE;
       ctx.globalAlpha = ps * 0.65;
       ctx.fill();
@@ -197,7 +199,7 @@ function toggleCert(trigger) {
     nodes.forEach((layer, li) => {
       layer.forEach(n => {
         const p = project(...n);
-        const r = p.scale * 7;
+        const r = p.scale * 7 * dot;
 
         // Glow
         const grad = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, r * 2.8);
@@ -282,8 +284,9 @@ function toggleCert(trigger) {
     const fov = 3.2;
     const s = fov / (fov + zr2 + 2.5);
     return {
-      sx: W * 0.5 + xr * s * Math.min(W, H) * 0.44,
-      sy: H * 0.5 - yr * s * Math.min(W, H) * 0.40,
+      // Sized and centred so the surface stays inside the canvas at every angle
+      sx: W * 0.5 + xr * s * Math.min(W * 0.72, H) * 0.95,
+      sy: H * 0.5 - (yr * s - 0.28) * Math.min(W * 0.72, H) * 0.95,
       depth: zr2,
       scale: s,
     };
